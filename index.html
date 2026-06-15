@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Spring Trading Post — Staff Guide</title>
+<style>
+  :root{
+    --orange:#E59138; --orange-dark:#c9772a; --orange-wash:rgba(229,145,56,.10);
+    --ink:#23262e; --muted:#6b7280; --line:#e6e8ee; --bg:#fbfaf8; --card:#fff;
+    --green:#16a34a; --greenbg:#dcfce7; --gray:#9aa1ac; --graybg:#eef0f3;
+    --amber:#d97706; --amberbg:#fff2dc; --red:#dc2626; --dark:#23262e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Outfit","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+  /* layout */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;box-shadow:0 1px 0 rgba(0,0,0,.2);}
+  .topbar .logo{font-weight:800;letter-spacing:.5px;}
+  .topbar .logo span{color:var(--orange);}
+  .topbar .crumb{color:#cbd0d8;font-size:13px;margin-left:auto;}
+  .shell{display:flex;max-width:1200px;margin:0 auto;}
+  nav.toc{position:sticky;top:53px;align-self:flex-start;width:250px;flex:0 0 250px;height:calc(100vh - 53px);overflow:auto;padding:24px 14px;border-right:1px solid var(--line);}
+  nav.toc a{display:block;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;margin-bottom:2px;}
+  nav.toc a:hover{background:var(--orange-wash);color:var(--orange-dark);}
+  nav.toc .sec{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#aab;margin:16px 12px 6px;font-weight:700;}
+  main{flex:1;min-width:0;padding:34px 40px 90px;max-width:860px;}
+  /* hero */
+  .hero{background:linear-gradient(180deg,#fff,var(--orange-wash));border:1px solid var(--line);border-radius:18px;padding:34px 32px;margin-bottom:30px;}
+  .hero h1{font-size:30px;margin:0 0 8px;letter-spacing:-.3px;}
+  .hero p{font-size:15px;color:var(--muted);margin:0;max-width:640px;}
+  .hero .tags{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;color:var(--orange-dark);}
+  /* sections */
+  section{margin-bottom:46px;scroll-margin-top:70px;}
+  h2{font-size:23px;margin:0 0 4px;display:flex;align-items:center;gap:10px;}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--orange);color:#fff;font-size:15px;flex:0 0 auto;}
+  .lead{color:var(--muted);font-size:14.5px;margin:6px 0 20px;}
+  h3{font-size:17px;margin:26px 0 8px;}
+  p{font-size:14.5px;}
+  /* step list */
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0;}
+  ol.steps>li{counter-increment:s;position:relative;padding:4px 0 18px 46px;}
+  ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--orange-wash);border:1.5px solid var(--orange);color:var(--orange-dark);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  ol.steps>li::after{content:"";position:absolute;left:14.5px;top:32px;bottom:2px;width:1.5px;background:var(--line);}
+  ol.steps>li:last-child::after{display:none;}
+  ol.steps b{color:var(--ink);}
+  /* callouts */
+  .note{border-radius:12px;padding:14px 16px 14px 46px;position:relative;font-size:13.8px;margin:16px 0;}
+  .note::before{position:absolute;left:15px;top:13px;font-size:17px;}
+  .note.tip{background:var(--greenbg);}.note.tip::before{content:"💡";}
+  .note.warn{background:var(--amberbg);}.note.warn::before{content:"⚠️";}
+  .note.info{background:#eaf2fb;}.note.info::before{content:"ℹ️";}
+  .note b{font-weight:700;}
+  /* mock screens */
+  .screen{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0;box-shadow:0 4px 18px rgba(16,24,40,.06);background:#fff;}
+  .screen .cap{background:#f6f7f9;border-bottom:1px solid var(--line);padding:7px 14px;font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px;}
+  .screen .cap .dot{width:9px;height:9px;border-radius:50%;background:#ddd;}
+  .screen .body{padding:18px;}
+  .browserbar{background:#ececf0;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:#666;}
+  .browserbar .url{background:#fff;border-radius:7px;padding:4px 12px;flex:1;color:#444;font-family:monospace;font-size:11.5px;}
+  /* admin header mock */
+  .adminhdr{background:var(--dark);color:#fff;padding:11px 16px;font-weight:800;letter-spacing:.5px;font-size:14px;}
+  .adminhdr span{color:var(--orange);}
+  /* fake form bits */
+  .field{margin:10px 0;}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+  .fakeinput{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px;color:#555;background:#fff;}
+  .fakeinput.muted{color:#b9bec7;font-style:italic;}
+  .fakeinput.locked{background:#f1f2f5;color:#777;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .basecard{background:#fffaf2;border:1px solid var(--orange-wash);border-radius:12px;padding:16px;}
+  .basecard h4{margin:0 0 2px;font-size:14px;}
+  .basecard .sub{font-size:11.5px;color:var(--muted);margin:0 0 12px;}
+  /* visibility segment */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .seg span{padding:8px 16px;font-size:13px;font-weight:700;color:var(--muted);}
+  .seg span.on-active{background:var(--greenbg);color:var(--green);}
+  .seg span.on-dev{background:var(--amberbg);color:var(--amber);}
+  .seg span.on-hidden{background:var(--graybg);color:#5b6471;}
+  .helper{font-size:12px;color:var(--muted);margin-top:6px;}
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;}
+  .chip .x{color:#bbb;margin-left:5px;}
+  .headingbox{border:1px dashed var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fcfcfd;}
+  .headingbox .hname{font-weight:700;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff;margin-bottom:8px;}
+  .addrow{display:flex;gap:8px;margin-top:8px;}
+  .addrow .fakeinput{flex:1;}
+  .btn{display:inline-block;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);}
+  .btn.primary{background:var(--orange);color:#fff;border-color:var(--orange);}
+  /* matrix table */
+  .mtx{width:100%;border-collapse:collapse;font-size:12px;}
+  .mtx th{background:#fafbfc;text-transform:uppercase;font-size:10px;letter-spacing:.04em;color:var(--muted);padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);}
+  .mtx td{padding:6px 8px;border-bottom:1px solid var(--line);}
+  .mtx .cell{border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:11.5px;background:#fff;display:inline-block;min-width:46px;}
+  .mtx .ph{color:#bcc1c9;font-style:italic;}
+  .mtx .combo{font-weight:700;white-space:nowrap;}
+  .sw{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);display:inline-block;vertical-align:middle;}
+  .pillbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+  .b-green{background:var(--greenbg);color:var(--green);}
+  .b-amber{background:var(--amberbg);color:var(--amber);}
+  .b-gray{background:var(--graybg);color:#5b6471;}
+  /* customer dropdown mock */
+  .pdp{display:flex;gap:18px;flex-wrap:wrap;}
+  .pdp .ph-img{flex:0 0 150px;height:150px;border-radius:10px;background:#f1ede7 center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;color:#cbb;}
+  .pdp .info{flex:1;min-width:180px;}
+  .pdp .price{font-size:22px;font-weight:800;color:var(--orange-dark);margin:2px 0 12px;}
+  .ddl{border:1px solid var(--ink);border-radius:8px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .ddl.dim{border-color:var(--line);color:#999;}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12.5px;text-align:center;margin-top:40px;}
+  .faq{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0;list-style:none;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::before{content:"▸";color:var(--orange);margin-right:9px;}
+  .faq[open] summary::before{content:"▾";}
+  .faq p{margin:0 0 14px;font-size:13.5px;color:#444;}
+  @media(max-width:880px){
+    nav.toc{display:none;} main{padding:24px 18px 70px;}
+    .grid3{grid-template-columns:1fr;} .hero h1{font-size:24px;}
+    .mtx-wrap{overflow:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">High Spring <span>Trading Post</span></div>
+  <div class="crumb">Staff Guide · Products with Options & the Dev Function</div>
+</div>
+
+<div class="shell">
+  <nav class="toc">
+    <div class="sec">Getting started</div>
+    <a href="#intro">Welcome</a>
+    <a href="#login">Logging in</a>
+    <div class="sec">Products with options</div>
+    <a href="#what-options">What "options" means</a>
+    <a href="#turn-on">1 · Turn options on</a>
+    <a href="#base">2 · Set base values</a>
+    <a href="#headings">3 · Add option headings</a>
+    <a href="#matrix">4 · Generate the matrix</a>
+    <a href="#overrides">5 · Override what differs</a>
+    <a href="#customer">What the customer sees</a>
+    <div class="sec">The Dev function</div>
+    <a href="#dev-what">The 3 visibility states</a>
+    <a href="#dev-use">Using "In Dev"</a>
+    <a href="#dev-preview">Previewing as staff</a>
+    <div class="sec">Reference</div>
+    <a href="#faq">FAQ & troubleshooting</a>
+  </nav>
+
+  <main>
+    <div class="hero" id="intro">
+      <h1>Staff Guide: Options & the Dev Function</h1>
+      <p>A plain-language walkthrough of the two newest tools in your admin: building <b>products with size / colour options</b>, and using the <b>Dev function</b> to work on pages privately before they go live. No technical knowledge needed — just follow the steps.</p>
+      <div class="tags">
+        <span class="tag">🧩 Multi-option products</span>
+        <span class="tag">🛠️ Dev / private preview</span>
+        <span class="tag">⏱️ ~10 min read</span>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <section id="login">
+      <h2><span class="num">→</span> Logging in</h2>
+      <p class="lead">Everything in this guide happens in the admin area.</p>
+      <ol class="steps">
+        <li>In your browser, go to <b>hstp.ca/admin</b>.</li>
+        <li>Enter your <b>username</b> and <b>password</b>, then click <b>Log in</b>.</li>
+        <li>You'll land on the admin dashboard with three tabs: <b>Categories</b>, <b>Products</b>, and <b>Users</b>.</li>
+      </ol>
+      <div class="screen">
+        <div class="adminhdr">High Spring <span>ADMIN</span></div>
+        <div class="body" style="display:flex;gap:8px;">
+          <span class="btn primary">Categories (21)</span>
+          <span class="btn">Products (36)</span>
+          <span class="btn">Users (6)</span>
+        </div>
+      </div>
+      <div class="note info">The admin area is only visible to staff who are logged in. Customers never see it.</div>
+    </section>
+
+    <!-- WHAT OPTIONS MEANS -->
+    <section id="what-options">
+      <h2><span class="num">A</span> Products with options</h2>
+      <p class="lead">Some products come in more than one size or colour — kids' ponchos, boots, belts, hats. Instead of making a separate product for every version, you make <b>one</b> product and give it <b>options</b>.</p>
+      <p>The customer then picks their size and colour from drop-down menus on the product page. Behind the scenes, every combination (e.g. <i>Size 4 / red</i>) is one <b>variant</b>. You can give any variant its own price, photo, stock count and so on — or just let it use the product's standard values.</p>
+      <div class="note tip">Think of it like a coffee menu: one drink (the product), with size and milk choices (the options). Each exact combination is a variant.</div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section id="turn-on">
+      <h2><span class="num">1</span> Turn options on</h2>
+      <p class="lead">Options are off by default, so simple one-version products stay simple.</p>
+      <ol class="steps">
+        <li>Open the product (<b>Products</b> tab → pencil ✏️ icon on its row), or click <b>+ Add Product</b>.</li>
+        <li>Go to the <b>Pricing &amp; Inventory</b> step.</li>
+        <li>Tick the box <b>“This product has options (sizes, colours, etc.)”</b>.</li>
+      </ol>
+      <div class="screen">
+        <div class="cap"><span class="dot"></span> Pricing &amp; Inventory step</div>
+        <div class="body">
+          <div style="background:var(--orange-wash);border:1px solid var(--orange);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;">
+            <span style="width:18px;height:18px;border-radius:4px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</span>
+            <b style="font-size:13.5px;">This product has options (sizes, colours, etc.)</b>
+          </div>
+        </div>
+      </div>
+      <div class="note info">As soon as you tick this, a new step appears at the top: <b>Options &amp; Variants</b>. That's where the rest of the magic happens.</div>
+    </section>
+
+    <!-- STEP 2 BASE -->
+    <section id="base">
+      <h2><span class="num">2</span> Set the base values</h2>
+      <p class="lead">Base values are the product's “default” settings. Every variant <b>inherits</b> these unless you change it on that specific row — so you fill them in once and save yourself a lot of typing.</p>
+      <div class="screen">
+        <div class="cap"><span class="dot"></span> Options &amp; Variants step — Base values</div>
+        <div class="body">
+          <div class="basecard">
+            <h4>Base values</h4>
+            <p class="sub">Set once for the whole product. Every variant inherits these unless overridden on its row.</p>
+            <div class="grid3">
+              <div class="field"><label>Base price</label><div class="fakeinput locked">$45.00 &nbsp;<span style="font-size:10px">(from Pricing step)</span></div></div>
+              <div class="field"><label>Base SKU</label><div class="fakeinput muted">e.g. BOOT-001</div></div>
+              <div class="field"><label>Base stock</label><div class="fakeinput">100</div></div>
+              <div class="field"><label>Base weight</label><div class="fakeinput">1</div></div>
+              <div class="field"><label>Base dimensions</label><div class="fakeinput">6x6x2</div></div>
+              <div class="field"><label>Base image</label><div class="fakeinput"><span class="sw" style="background:#8B5E3C"></span> &nbsp;Product main photo</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>Here's what each one means:</p>
+      <ul>
+        <li><b>Base price</b> — comes from the Pricing step automatically. This is what a variant charges unless you give it its own price.</li>
+        <li><b>Base SKU</b> — your internal product code (optional).</li>
+        <li><b>Base stock</b> — how many you have on hand by default.</li>
+        <li><b>Base weight / dimensions</b> — used for shipping later (optional now).</li>
+        <li><b>Base image</b> — the product's main photo, shown until a variant has its own picture.</li>
+      </ul>
+      <div class="note tip">Leave anything blank that you don't use. Blank simply means “nothing set.”</div>
+    </section>
+
+    <!-- STEP 3 HEADINGS -->
+    <section id="headings">
+      <h2><span class="num">3</span> Add the option headings</h2>
+      <p class="lead">Headings are the <b>types</b> of choice — usually <b>Size</b> and <b>Colour</b>, but you can name them anything (Material, Length…). Each heading holds a list of values.</p>
+      <ol class="steps">
+        <li>Type a heading name (e.g. <b>Size</b>) in the “New heading” box and click <b>Add heading</b>.</li>
+        <li>In that heading, type a value and press <b>Enter</b> — it appears as a tag and your cursor stays put, so you can keep adding (<i>8</i> ↵ <i>10</i> ↵ <i>12</i> ↵). You can also click <b>+ Add</b>.</li>
+        <li>Add a second heading (e.g. <b>Colour</b>) and its values the same way.</li>
+        <li>Remove a value with its <b>×</b>, or remove a whole heading with the 🗑️ icon.</li>
+      </ol>
+      <div class="screen">
+        <div class="cap"><span class="dot"></span> Options &amp; Variants step — Option headings</div>
+        <div class="body">
+          <div class="headingbox">
+            <div class="hname">Size 🗑️</div>
+            <div class="chips">
+              <span class="chip">Size 0: fits from 3 to 8 months <span class="x">×</span></span>
+              <span class="chip">Size 2: fits from 12 to 18 months <span class="x">×</span></span>
+              <span class="chip">Size 4: fits from 2 to 3 years old <span class="x">×</span></span>
+              <span class="chip">Size 6: fits from 4 to 5 years old <span class="x">×</span></span>
+              <span class="chip">Size 8: fits from 6 to 7 years old <span class="x">×</span></span>
+            </div>
+            <div class="addrow"><span class="fakeinput muted">Add a value then press Enter</span><span class="btn">+ Add</span></div>
+          </div>
+          <div class="headingbox">
+            <div class="hname">Colour 🗑️</div>
+            <div class="chips">
+              <span class="chip">pink <span class="x">×</span></span>
+              <span class="chip">light pink <span class="x">×</span></span>
+              <span class="chip">turquoise <span class="x">×</span></span>
+              <span class="chip">off white <span class="x">×</span></span>
+              <span class="chip">red <span class="x">×</span></span>
+              <span class="chip">gray <span class="x">×</span></span>
+              <span class="chip">purple <span class="x">×</span></span>
+              <span class="chip">blue <span class="x">×</span></span>
+            </div>
+            <div class="addrow"><span class="fakeinput muted">Add a value then press Enter</span><span class="btn">+ Add</span></div>
+          </div>
+          <div class="addrow"><span class="fakeinput muted">New heading (e.g. Size, Colour)</span><span class="btn">＋ Add heading</span></div>
+        </div>
+      </div>
+      <div class="note tip">Tip from this real example: the “Size” values include a friendly description (“Size 4: fits from 2 to 3 years old”) — that exact text is what the customer sees in the drop-down, so write it the way you'd want a shopper to read it.</div>
+    </section>
+
+    <!-- STEP 4 MATRIX -->
+    <section id="matrix">
+      <h2><span class="num">4</span> Generate the variant matrix</h2>
+      <p class="lead">The matrix is the table of every possible combination. You don't build it by hand — the system creates it from your headings.</p>
+      <ol class="steps">
+        <li>Click <b>Generate / refresh</b>. The system multiplies your headings together (e.g. 5 sizes × 8 colours = 40 rows) and lists every combination.</li>
+        <li>Each empty cell shows the <b>base value faded in grey</b> — that's what it will use unless you type something.</li>
+        <li>Delete any combination you don't actually stock using its row delete.</li>
+        <li>Use the <b>Columns:</b> toggles to show or hide attribute columns (Price, SKU, Stock, Weight, Dims, Image).</li>
+      </ol>
+      <div class="screen">
+        <div class="cap"><span class="dot"></span> Options &amp; Variants step — Variant matrix</div>
+        <div class="body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div><b style="font-size:14px;">Variant matrix</b><div style="font-size:11.5px;color:var(--muted);">Empty cell inherits the base value. Type to override.</div></div>
+            <div><span class="btn primary">Generate / refresh</span> <span class="btn">Clear</span></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">COLUMNS: &nbsp;
+            <span class="chip" style="color:var(--orange-dark)">Price</span>
+            <span class="chip" style="color:var(--orange-dark)">SKU</span>
+            <span class="chip" style="color:var(--orange-dark)">Stock</span>
+            <span class="chip" style="color:var(--orange-dark)">Weight</span>
+            <span class="chip" style="color:var(--orange-dark)">Dims</span>
+            <span class="chip" style="color:var(--orange-dark)">Image</span>
+          </div>
+          <div class="mtx-wrap"><table class="mtx">
+            <tr><th>Size</th><th>Colour</th><th>Price</th><th>SKU</th><th>Stock</th><th>Weight</th><th>Dims</th><th>Image</th></tr>
+            <tr><td class="combo">Size 0: fits 3–8 months</td><td>pink</td><td><span class="cell ph">45.00</span></td><td><span class="cell ph">SKU</span></td><td><span class="cell ph">100</span></td><td><span class="cell ph">1</span></td><td><span class="cell ph">6x6x2</span></td><td><span class="sw" style="background:#d36b8a"></span></td></tr>
+            <tr><td class="combo">Size 0: fits 3–8 months</td><td>turquoise</td><td><span class="cell ph">45.00</span></td><td><span class="cell ph">SKU</span></td><td><span class="cell ph">100</span></td><td><span class="cell ph">1</span></td><td><span class="cell ph">6x6x2</span></td><td><span class="sw" style="background:#3fb6b6"></span></td></tr>
+            <tr><td class="combo">Size 4: fits 2–3 yrs</td><td>red</td><td><span class="cell" style="color:#23262e">49.00</span></td><td><span class="cell ph">SKU</span></td><td><span class="cell" style="color:#23262e">12</span></td><td><span class="cell ph">1</span></td><td><span class="cell ph">6x6x2</span></td><td><span class="sw" style="background:#b34a4a"></span></td></tr>
+          </table></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;">Greyed numbers = inherited base value. Black numbers = an override you typed (see the red row).</div>
+        </div>
+      </div>
+      <div class="note warn"><b>Clear</b> wipes the entire matrix and asks you to confirm first, because it can't be undone. Use it only if you want to start the variants over.</div>
+    </section>
+
+    <!-- STEP 5 OVERRIDES -->
+    <section id="overrides">
+      <h2><span class="num">5</span> Override only what's different</h2>
+      <p class="lead">This is the time-saver. You only fill in cells where a variant <b>differs</b> from the base.</p>
+      <ul>
+        <li>A bigger size costs more? Type its <b>price</b> in that row — it overrides the base price for that one variant.</li>
+        <li>A colour needs its own photo? Click the <b>image</b> cell → <b>Take photo</b> (on a phone) or <b>Choose file</b>.</li>
+        <li>Different stock for one combination? Type it in the <b>stock</b> cell.</li>
+        <li>Leave everything else blank — it quietly uses the faded base value.</li>
+      </ul>
+      <div class="note tip">When you're done, click <b>Save Product</b>. To edit later, reopen the product, change values, and (if you added new sizes/colours) click <b>Generate / refresh</b> — your existing edits are kept.</div>
+    </section>
+
+    <!-- CUSTOMER VIEW -->
+    <section id="customer">
+      <h2><span class="num">👀</span> What the customer sees</h2>
+      <p class="lead">On the live product page, options appear as drop-down menus. Here's the real Alpaca Poncho page.</p>
+      <div class="screen">
+        <div class="browserbar"><span>🔒</span><span class="url">hstp.ca/product/42</span></div>
+        <div class="body">
+          <div class="pdp">
+            <div class="ph-img">🧥</div>
+            <div class="info">
+              <div style="font-size:11px;color:var(--orange-dark);font-weight:700;letter-spacing:.04em;">CHILDREN APPAREL</div>
+              <div style="font-size:18px;font-weight:800;margin:2px 0;">Alpaca Poncho Sweater – Unlined</div>
+              <div class="price">$45.00</div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">SIZE</div>
+              <div class="ddl">Size 4: fits from 2 to 3 years old <span>▾</span></div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">COLOUR</div>
+              <div class="ddl dim">Choose Colour… <span>▾</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>When a shopper picks a size <b>and</b> a colour:</p>
+      <ul>
+        <li>The <b>price</b> updates to that variant's price (if you set an override).</li>
+        <li>The <b>main photo</b> switches to the variant's image — or stays on the base photo if that variant has none.</li>
+        <li>Combinations that are <b>out of stock or don't exist are greyed out</b> in the menu, so customers can't pick a dead end.</li>
+      </ul>
+    </section>
+
+    <!-- DEV FUNCTION -->
+    <section id="dev-what">
+      <h2><span class="num">B</span> The Dev function</h2>
+      <p class="lead">The Dev function lets you work on a product or category <b>privately</b> — building it, photographing it, pricing it — without customers seeing it until you're ready.</p>
+      <p>Every product and category has a <b>Visibility</b> setting with three states:</p>
+      <div class="screen">
+        <div class="cap"><span class="dot"></span> Visibility control (on the Pricing &amp; Inventory step)</div>
+        <div class="body">
+          <div class="field"><label>Visibility</label>
+            <div class="seg"><span class="on-active">Active</span><span>In Dev</span><span>Hidden</span></div>
+            <div class="helper">Live on the storefront.</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:8px;">
+        <div class="basecard" style="background:var(--greenbg);border:none;">
+          <span class="pillbadge b-green">👁 Active</span>
+          <p style="font-size:12.5px;margin:10px 0 0;">Live on the website. Everyone can see and buy it.</p>
+        </div>
+        <div class="basecard" style="background:var(--amberbg);border:none;">
+          <span class="pillbadge b-amber">🛠 In Dev</span>
+          <p style="font-size:12.5px;margin:10px 0 0;">Hidden from the public (they get “page not found”), but <b>you and other logged-in staff can see it</b> to keep working on it.</p>
+        </div>
+        <div class="basecard" style="background:var(--graybg);border:none;">
+          <span class="pillbadge b-gray">🚫 Hidden</span>
+          <p style="font-size:12.5px;margin:10px 0 0;">Off for <b>everyone</b>, including staff preview. Use it to retire something without deleting it.</p>
+        </div>
+      </div>
+      <div class="note info">The live admin shows the exact wording for In Dev: <i>“In development — 404 for the public, visible to logged-in staff.”</i></div>
+    </section>
+
+    <section id="dev-use">
+      <h2><span class="num">6</span> Putting something “In Dev”</h2>
+      <ol class="steps">
+        <li>Open the product (or category) you're working on.</li>
+        <li>On the <b>Pricing &amp; Inventory</b> step (products) or the edit form (categories), find <b>Visibility</b>.</li>
+        <li>Click <b>In Dev</b>. The helper text confirms it's now hidden from the public.</li>
+        <li>Click <b>Save</b>. In the admin list, it now shows an <b>In Dev</b> badge so you can spot work-in-progress at a glance.</li>
+      </ol>
+      <div class="screen">
+        <div class="cap"><span class="dot"></span> Admin list — status badges</div>
+        <div class="body" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Leather Bags</span> <span class="pillbadge b-green">👁 Active</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Winter Boots (new range)</span> <span class="pillbadge b-amber">🛠 In Dev</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Apparel</span> <span class="pillbadge b-gray">🚫 Hidden</span></div>
+        </div>
+      </div>
+      <div class="note warn">When the item is finished and ready for customers, switch it back to <b>Active</b> and Save. That's the moment it goes public.</div>
+    </section>
+
+    <section id="dev-preview">
+      <h2><span class="num">7</span> Previewing an “In Dev” page</h2>
+      <p class="lead">You don't need any special link or extra password — just be logged in.</p>
+      <ol class="steps">
+        <li>Make sure you're <b>logged into the admin</b> in the same browser.</li>
+        <li>Visit the product or category's normal web address.</li>
+        <li>Because you're staff, the page loads for you with an <b>orange “In Development” marker</b> so you always know it isn't public yet.</li>
+        <li>A customer (not logged in) visiting that same address sees a <b>“page not found”</b> instead.</li>
+      </ol>
+      <div class="screen">
+        <div class="browserbar"><span>🔒</span><span class="url">hstp.ca/product/…</span> <span style="background:var(--orange);color:#fff;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;">🛠 IN DEVELOPMENT — not public</span></div>
+        <div class="body" style="background:repeating-linear-gradient(45deg,var(--orange-wash),var(--orange-wash) 12px,rgba(229,145,56,.16) 12px,rgba(229,145,56,.16) 24px);border-radius:8px;">
+          <div style="background:#fff;border-radius:8px;padding:14px;font-size:13px;color:var(--muted);">Your in-progress product page, visible to staff only.</div>
+        </div>
+      </div>
+      <div class="note tip">Quick test: open the same page in a <b>private/incognito window</b> (where you're not logged in). If you get “page not found,” the public can't see it — exactly what you want while it's In Dev.</div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2><span class="num">?</span> FAQ &amp; troubleshooting</h2>
+
+      <details class="faq"><summary>I don't see the “Options &amp; Variants” step.</summary>
+        <p>It only appears after you tick <b>“This product has options”</b> on the Pricing &amp; Inventory step. Tick it and the step shows up.</p></details>
+
+      <details class="faq"><summary>I added more sizes/colours — do I lose my prices?</summary>
+        <p>No. Click <b>Generate / refresh</b> and the system adds only the new combinations. Anything you'd already filled in is kept.</p></details>
+
+      <details class="faq"><summary>A price cell is greyed out / faded — is that a problem?</summary>
+        <p>No — faded means it's using the base value. Only type in a cell when that variant should be <b>different</b> from the base.</p></details>
+
+      <details class="faq"><summary>What's the difference between “In Dev” and “Hidden”?</summary>
+        <p><b>In Dev</b> = hidden from customers but visible to logged-in staff (for working on it). <b>Hidden</b> = invisible to everyone, even staff preview. Use Hidden to retire something; use In Dev while you're still building it.</p></details>
+
+      <details class="faq"><summary>I put something In Dev but customers can still see it.</summary>
+        <p>Make sure you clicked <b>Save</b> after changing the visibility. Then check in a private/incognito window. If it still shows, confirm the visibility is on <b>In Dev</b> (amber) and not <b>Active</b> (green).</p></details>
+
+      <details class="faq"><summary>A customer says a colour they want isn't selectable.</summary>
+        <p>That combination is either out of stock (stock 0) or wasn't kept in the matrix. Open the product, check that variant's <b>stock</b>, and that the row still exists.</p></details>
+
+      <details class="faq"><summary>Do I need a separate login to preview Dev pages?</summary>
+        <p>No. Your normal admin login is all you need — just be logged in, then visit the page.</p></details>
+    </section>
+
+    <footer>
+      High Spring Trading Post · Staff Guide · Multi-option products &amp; the Dev function<br>
+      Keep this guide handy — it lives in your browser, no login required to read it.
+    </footer>
+  </main>
+</div>
+
+</body>
+</html>
