@@ -98,6 +98,68 @@ on each other's toes.
 
 ---
 
+## Theme 4: The multilayered business (THE main focus)
+
+> "The Dark Factory is what is going to be the foundation of who we are."
+
+(Transcription note: rendered variously as "dog factory" / "dark factory" — going with
+**Dark Factory**, consistent with lights-out manufacturing: a factory that runs
+without humans on the floor. Standing instruction from Ryan: when transcription is
+ambiguous, go with what makes contextual sense, not literal sense.)
+
+The business runs as a **multilayered environment**:
+
+1. **Foundation layer — the Dark Factory**: does the programming/building.
+2. **Admin layer**: QuickBooks, the ERP, timesheets, project & work order management,
+   the quoting app — the financial/operational agents.
+3. **Business management layer**: Ops Lens, Secret Registry, Launch Dashboard,
+   Idea Inbox / changelog.
+4. (Product layer: customer-facing apps like the snowplow app sit on top.)
+
+### The escalation loop (key mechanism)
+
+- An admin agent doing routine work (entering invoices, creating estimates, adding
+  bills) hits a request that is **non-standard** — an estimate unlike anything before.
+- Instead of improvising, it **calls the Dark Factory** to start a planning session
+  on how to resolve it.
+- Same for non-standard **human** requests: analyze first; if it's going to be
+  something *common*, don't handle it as a one-off — have the Dark Factory figure it
+  out and build the repeatable solution.
+- Net effect: the business notices novelty, routes it to the factory, and the factory
+  turns novelty into standard capability.
+
+### Distributed, architectural not physical
+
+- Black boxes / services are located **architecturally, not physically**: some run on
+  the GX10, some on different cloud providers — **logically connected, not physically
+  connected**.
+- **Failure isolation is a hard requirement**: if one service fails, it must not take
+  everything else down. (This is where contract tests + health checks matter.)
+
+### Multi-model, multi-provider AI
+
+- The Dark Factory must use **digital assistants from multiple providers**:
+  Anthropic, OpenAI, Moonshot (Kimi K3), Grok, and **local AIs**.
+- **Route by need / hierarchy**:
+  - High-end models → thinking, analyzing, **planning agents**.
+  - Cheaper/lighter models → mechanical work: refactoring, GUI work, workflow layout
+    from explicit instructions.
+
+---
+
+## Answers to round-1 questions
+
+1. **Multi-provider = yes, true multi-tenant** — multiple snow-plowing providers, and
+   each provider has multiple drivers.
+2. **Black boxes live distributed** — architectural placement, not physical (GX10 +
+   cloud providers, logically connected). Contract tests are what make this safe.
+3. **Dark Factory** confirmed (contextual reading).
+4. **Snowplow app: web-based** — internet coverage is fine everywhere, easiest
+   go-to-market, easiest versioning. (Also: not the current focus — the focus is the
+   business foundation.)
+
+---
+
 ## Analysis notes (Claude)
 
 Industry names for what Ryan described (useful for later reference/search):
@@ -123,18 +185,44 @@ Industry names for what Ryan described (useful for later reference/search):
 - Mockup → approved spec → module briefs = **spec-driven development**; the approved
   mockup as "definition of done" is a strong fit for agent workflows.
 
-## Open questions (asked, awaiting answers)
+## Analysis notes round 2 (Claude)
 
-1. **Multi-provider** — multiple snow-plowing *companies* using the app (true
-   multi-tenant SaaS), or multiple *operators/crews* within Vision9? Changes the
-   architecture significantly and is very hard to retrofit.
-2. **Where do black boxes live?** One shared services layer used by ALL business
-   apps (Ops Lens, snowplow app, etc. — the integration dream), or per-app copies?
-   Shared = one place to fix things, but bigger blast radius per change.
-3. "**Dog factory**" (voice transcription) — confirm this means the **agent
-   factory**.
-4. Snowplow app platform: native mobile, web app, or both? Existing stack
-   preferences?
+- Distributed services with logical (not physical) connection = **service-oriented
+  architecture**. Failure isolation = **bulkheads / graceful degradation**. To make
+  "architectural not physical" real, every black box needs the **same calling
+  convention** (e.g., HTTPS + JSON + shared auth), and there needs to be a **service
+  registry**: what services exist, their contract version, where each currently runs,
+  and whether it's healthy. That registry is also where the "which modules does this
+  serve" breadcrumbs live.
+- **Distributed-systems tax warning:** every network hop adds latency and new failure
+  modes. Keep the *number* of services modest — split by business capability
+  (invoicing, messaging, routing), not by code size.
+- The **escalation loop needs a front door**: the Idea Inbox is already almost
+  exactly this — an intake queue for "something new came up." Agent-detected novelty
+  and human ideas could flow into the same intake, get triaged, and become Dark
+  Factory planning sessions. One pipeline instead of two.
+- The escalation loop also needs **human approval gates**: an admin agent should not
+  be able to autonomously commission the factory to build something with real cost.
+  Mockup approval already exists in the pipeline; likely also need an earlier
+  "should we even build this?" approval.
+- Multi-model routing = **model gateway** pattern (one API in front of Anthropic /
+  OpenAI / Moonshot / Grok / local models, e.g. LiteLLM-style), with a **model tier
+  policy**: planner tier, builder tier, mechanical tier. The gateway itself is just
+  another black box.
+
+## Open questions — round 2 (awaiting answers)
+
+1. **Approval gates:** when an admin agent escalates to the Dark Factory and the
+   factory proposes building something, where/how does Ryan approve? (Launch
+   Dashboard? Phone notification? Only at mockup stage, or earlier at
+   "build/don't-build"?)
+2. **Idea Inbox as the factory's intake queue:** should agent-escalated novel
+   requests and human ideas flow into the *same* Idea Inbox pipeline, triaged
+   together?
+3. **Current Dark Factory state:** what exists today on the GX10 vs. greenfield —
+   is this session defining v1, or restructuring something already running?
+4. **Standard calling convention:** agree that every black box is an HTTPS + JSON
+   API with one shared auth scheme, no matter where it runs?
 
 ---
 
