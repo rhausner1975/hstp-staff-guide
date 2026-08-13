@@ -261,6 +261,28 @@ The Dark Factory is the thing that *builds* each department as it's needed.
 
 ---
 
+## Researched during session: GX10 auth — subscription vs. API
+
+Verified against current Claude Code / Anthropic docs (2026-08):
+
+- **Both work on a headless box, and can coexist.** Interactive Claude Code sessions
+  on the GX10 can use the **subscription** login (`/login`, or `claude setup-token`
+  for a long-lived OAuth token). Headless/automated runs use an **API key** via
+  `ANTHROPIC_API_KEY`; when both are set, the API key wins for that process.
+- **Billing change (June 2026):** headless/automation use no longer draws on the
+  standard subscription allowance — it bills against a separate monthly agent-credit
+  pool ($100–$200/mo on Max tiers) at API token rates, or directly against an API
+  key pay-as-you-go.
+- **Claude Agent SDK (custom-built agents, e.g. a factory orchestrator): API key
+  only.** Subscription auth is not permitted for SDK-built agents.
+- **Practical rule for the Dark Factory:** subscription = Ryan's interactive
+  sessions; **API key = the factory's 24/7 agents** (no weekly caps, predictable,
+  scales to many parallel agents). Budget alerting on the API key becomes part of
+  the Ops Lens / dashboard story.
+- Docs: code.claude.com/docs/en/authentication, /headless, /agent-sdk/overview.
+
+---
+
 ## Raw capture log
 
 - Session opened.
