@@ -169,6 +169,11 @@ Priority order per Robert (2026-08-13):
 - Which repo becomes the factory's home (process docs, registries, conventions)?
   Candidates: a new `dark-factory` repo, or v9-docs.
 - Contract-test tooling and manifest format (keep dead simple — one-person team).
-- Idea Inbox ingest endpoint was unreachable from the cloud on 2026-08-13
-  (connection reset on :10000) — check GX10 funnel health; the visualization
-  priority idea still needs to be filed there.
+- **Cloud-reachability rule (new, from 2026-08-13 diagnosis):** cloud Claude
+  sandboxes cannot reach non-443 HTTPS ports (proxy limitation) and may block
+  ts.net hosts even on 443. The GX10 was fine; the sandbox was the blocker. Any
+  black box that cloud agents must call needs a **standard-443 endpoint on a
+  vision9.biz hostname** (e.g. Cloudflare tunnel in front of the GX10). Applies
+  first to the Idea Inbox ingest API — until then, ideas from cloud sessions get
+  recorded in-repo and filed from a tailnet-connected session. The visualization
+  priority idea still needs to be filed this way.

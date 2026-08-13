@@ -325,10 +325,21 @@ Answer: **partially visible via GitHub; the process artifacts live on the laptop
   hold the factory's brain, not the laptop.
 - **ERP to-dos not reachable from cloud**: the zoho_connector is a local-only
   client on Robert's machines. Cloud sessions can't read/reprioritize TDs.
-- **Idea Inbox ingest endpoint unreachable right now** (TLS connection reset on
-  gx10-…ts.net:10000) — the funnel or the box may be down. The visualization
-  priority idea could NOT be filed; it's recorded here instead and must be filed
-  when the endpoint is back. **Check GX10 funnel status.**
+- **Idea Inbox ingest endpoint unreachable — CORRECTED DIAGNOSIS: the block is on
+  the cloud-sandbox side, not the GX10.** Robert confirmed via Tailscale that the
+  GX10 is online. Diagnostics from the sandbox: (a) the funnel DNS record resolves
+  fine; (b) a control test against a known-good public server on port 10000 fails
+  with the identical TLS reset; (c) the sandbox proxy's documentation states
+  non-443 HTTPS ports are not supported at all; (d) port 443 to the ts.net host is
+  separately denied by egress policy (HTTP 403). Conclusion: **cloud Claude
+  sessions can never reach the ingest endpoint on port 10000 as currently
+  deployed.** The visualization priority idea is recorded here instead and must be
+  filed from a tailnet-connected session.
+  - **Architectural implication (goes in the charter):** for services that cloud
+    agents must reach, the ts.net funnel on port 10000 is the wrong front door.
+    Robust fix: expose the ingest API on **standard port 443 under a vision9.biz
+    hostname** (e.g. Cloudflare tunnel or similar) — normal HTTPS passes cloud
+    sandbox proxies; odd ports and ts.net hosts don't.
 
 ### KEY FINDING — Dev-Blueprint is a prototype of the visualization/registry tool
 
