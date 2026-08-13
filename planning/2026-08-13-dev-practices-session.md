@@ -226,6 +226,41 @@ Industry names for what Ryan described (useful for later reference/search):
 
 ---
 
+## Answers to round-2 questions + chunk 3 (transcription cleaned contextually)
+
+1. **Approval/visualization — open problem, and a named workstream.** How approvals
+   surface is still to be figured out. This is exactly why the Launch Dashboard
+   exists (registry of all apps being built). Part of the Dark Factory build is a
+   **live visualization layer**: not just what *has been* done, but what *is being
+   done* right now.
+2. **Idea Inbox = factory intake: approved.** Use it as the starting point and
+   expand/build it out as needed. Both **humans and agents** enter ideas; entries are
+   **color-coded by origin** so it's quickly visible what must move forward.
+3. **Current state:** the Dark Factory *concept* is well established and mainly runs
+   on **Ryan's laptop** today — but the laptop turns on and off (especially when
+   traveling) and **cannot be the brains of the operation**. It must move to the
+   **GX10**, which is on 24/7.
+   - Laptop can still run things locally and *spin off* work — but **long-running
+     agent jobs get kicked off to the GX10, which manages them**.
+   - **To figure out:** how the GX10 setup works — can it use the Claude
+     *subscription* license, or does it connect via *API* directly?
+
+### The department vision (long-range)
+
+Use the Dark Factory to grow out **departments** of the business, each a set of
+digital assistants + tooling:
+
+- **Product development**: assistants that help draft and develop new products —
+  access the **CAD/CAM program**, design parts, generate **DXF / cut patterns for the
+  plasma cutter**, later drive **3D printers** for printed parts. Departments:
+  CAD/CAM, drafting, development.
+- Later: **shipping, marketing, production floor management, employee support,
+  health & safety, human resources.**
+
+The Dark Factory is the thing that *builds* each department as it's needed.
+
+---
+
 ## Raw capture log
 
 - Session opened.
