@@ -1,7 +1,7 @@
 # Dev Practices & Architecture — Idea Capture Session
 
 **Date:** 2026-08-13
-**Context:** Voice session (Ryan driving, dictating). Goal: capture ideas about how we
+**Context:** Voice session (Robert driving, dictating). Goal: capture ideas about how we
 code in the business — development workflow, code structure for future growth
 (adding/changing modules), and preventing changes in one area from silently breaking
 ("overriding") other parts of the system.
@@ -30,7 +30,7 @@ Core concern: changing one thing must not break something else.
 
 ## Theme 1: The "Black Box" architecture
 
-Ryan's proven method from earlier development days, to be revived as the standard:
+Robert's proven method from earlier development days, to be revived as the standard:
 
 - A **black box** is a piece of code that runs purely on defined **inputs** and
   produces defined **outputs**. Required inputs are enforced — missing inputs mean
@@ -46,7 +46,7 @@ Ryan's proven method from earlier development days, to be revived as the standar
 - Change a black box → the registry tells you exactly which modules are affected and
   must be re-checked.
 - Change a module → check its black-box list to confirm the interactions still work.
-- Distinction Ryan drew:
+- Distinction Robert drew:
   - **Additive change** to a black box (extra functionality) → existing modules
     unaffected, no module rework needed.
   - **Behavioral change** to how a black box works → must go back to every module it
@@ -86,7 +86,7 @@ on each other's toes.
   runs an entire build. Never rely on context-window memory.
 - **Mockup-first pipeline:**
   1. Specialist agents produce **mockups**.
-  2. Ryan (or other users) **approve** the mockup.
+  2. Robert (or other users) **approve** the mockup.
   3. Approved mockup is broken down into core functionalities + modules.
   4. That breakdown becomes the **prompt guide** — the definition of *what completed
      looks like*. You can always compare progress against what the mockup says the
@@ -104,7 +104,7 @@ on each other's toes.
 
 (Transcription note: rendered variously as "dog factory" / "dark factory" — going with
 **Dark Factory**, consistent with lights-out manufacturing: a factory that runs
-without humans on the floor. Standing instruction from Ryan: when transcription is
+without humans on the floor. Standing instruction from Robert: when transcription is
 ambiguous, go with what makes contextual sense, not literal sense.)
 
 The business runs as a **multilayered environment**:
@@ -162,7 +162,7 @@ The business runs as a **multilayered environment**:
 
 ## Analysis notes (Claude)
 
-Industry names for what Ryan described (useful for later reference/search):
+Industry names for what Robert described (useful for later reference/search):
 
 - Black boxes with enforced inputs/outputs = **contract-based services** /
   **hexagonal architecture (ports & adapters)**. The service layer wrapping
@@ -213,7 +213,7 @@ Industry names for what Ryan described (useful for later reference/search):
 ## Open questions — round 2 (awaiting answers)
 
 1. **Approval gates:** when an admin agent escalates to the Dark Factory and the
-   factory proposes building something, where/how does Ryan approve? (Launch
+   factory proposes building something, where/how does Robert approve? (Launch
    Dashboard? Phone notification? Only at mockup stage, or earlier at
    "build/don't-build"?)
 2. **Idea Inbox as the factory's intake queue:** should agent-escalated novel
@@ -237,7 +237,7 @@ Industry names for what Ryan described (useful for later reference/search):
    expand/build it out as needed. Both **humans and agents** enter ideas; entries are
    **color-coded by origin** so it's quickly visible what must move forward.
 3. **Current state:** the Dark Factory *concept* is well established and mainly runs
-   on **Ryan's laptop** today — but the laptop turns on and off (especially when
+   on **Robert's laptop** today — but the laptop turns on and off (especially when
    traveling) and **cannot be the brains of the operation**. It must move to the
    **GX10**, which is on 24/7.
    - Laptop can still run things locally and *spin off* work — but **long-running
@@ -275,11 +275,80 @@ Verified against current Claude Code / Anthropic docs (2026-08):
   key pay-as-you-go.
 - **Claude Agent SDK (custom-built agents, e.g. a factory orchestrator): API key
   only.** Subscription auth is not permitted for SDK-built agents.
-- **Practical rule for the Dark Factory:** subscription = Ryan's interactive
+- **Practical rule for the Dark Factory:** subscription = Robert's interactive
   sessions; **API key = the factory's 24/7 agents** (no weekly caps, predictable,
   scales to many parallel agents). Budget alerting on the API key becomes part of
   the Ops Lens / dashboard story.
 - Docs: code.claude.com/docs/en/authentication, /headless, /agent-sdk/overview.
+
+---
+
+## Chunk 4: Team reality, GX10 workstreams, and what Claude found
+
+### Team context
+
+- Robert is effectively a **one-man development team** in a ~2.5-person business;
+  Amber handles admin. This will be a lot to comprehend, but Robert wants to push
+  himself. (Implication for the factory: it must be operable by one person —
+  approvals, dashboards, and processes sized for a team of one plus agents.)
+
+### Named workstreams (Robert)
+
+1. **API-key budgeting** — figure out how API usage billing works and set up
+   budgeting/monitoring for factory agents.
+2. **Local models on the GX10** — determine which models can run locally to provide
+   services, so money is spent wisely on high-end models while the majority of basic
+   work runs on hardware already owned. Slower token rates are acceptable.
+3. **GX10 optimization** — already being planned: firmware update + optimization to
+   improve token throughput.
+4. **Visualization floats to the FRONT of the to-do list.**
+
+### Access audit — what this cloud session could and couldn't reach
+
+Robert asked: can you see the Dark Factory work, or do you need the laptop?
+Answer: **partially visible via GitHub; the process artifacts live on the laptop.**
+
+- **22 GitHub repos** found under rhausner1975, including: Vision9-Control,
+  Dev-Blueprint, Launch-Dashboard, Inbox-changelog-V9s, opslens, qbo-mcp-server-v9,
+  qbo-gateway, v9-hmi-standard, v9-docs, v9-timesheet-app, vision9-quote-app,
+  Snowplow-Tracking, Fabtech-Tracker, and more.
+- **Vision9-Control's BUILDLOG.md is proof the factory process already works**:
+  build brief → orchestrator (Claude) → Programmer subagent builds mockup →
+  independent Checker verifies in fresh context → STOP-AND-SHOW gate → Robert
+  approves → approved mockup becomes the Phase-2 spec → sliced build → independent
+  check (31/31) → idea #822 closed + changelog #304 mirrored to GX10 + Launch
+  Dashboard tile #10 created. That IS the Dark Factory pipeline, already run once,
+  end to end.
+- **BUT:** build briefs, handoffs, invariants live in `V9 Daily Ops\handoffs` on the
+  **laptop only** — not in any repo. Cloud sessions can't see the factory's process
+  memory. → Confirms Robert's point: the always-on GX10 (plus pushed repos) must
+  hold the factory's brain, not the laptop.
+- **ERP to-dos not reachable from cloud**: the zoho_connector is a local-only
+  client on Robert's machines. Cloud sessions can't read/reprioritize TDs.
+- **Idea Inbox ingest endpoint unreachable right now** (TLS connection reset on
+  gx10-…ts.net:10000) — the funnel or the box may be down. The visualization
+  priority idea could NOT be filed; it's recorded here instead and must be filed
+  when the endpoint is back. **Check GX10 funnel status.**
+
+### KEY FINDING — Dev-Blueprint is a prototype of the visualization/registry tool
+
+The **Dev-Blueprint** repo (April 2026, built on Replit as "AppArchitect") already
+implements much of what this session designed:
+
+- Interactive **architecture flow diagrams** (nodes: page/component/api/database/
+  service/auth/store/external/future) — i.e., a visual **black-box + module
+  registry** with edges = dependencies.
+- **Variable tracking**, sections/roadmap planning, multi-project support.
+- **GitHub deep-scan import** — auto-detects architecture from a repo.
+- **7-phase Master Prompt Export** — generates a build specification (overview,
+  architecture, screen flows, DB schema, security, testing/definition-of-done,
+  implementation order). This is the "prompt guide / what does completed look like"
+  concept, already coded.
+- **Delta export** for change-focused prompts.
+
+Candidate move: revive Dev-Blueprint (or fold its concepts into the Launch
+Dashboard) as the **registry + visualization + prompt-guide generator** of the Dark
+Factory, adding the *live* layer (what agents are doing right now + approval queue).
 
 ---
 
