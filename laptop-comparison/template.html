@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<title>Laptop Comparison — Vision9</title>
+<style>
+@font-face{font-family:'InterV';src:url('file:///root/.fonts/Inter.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:'InterV';src:url('file:///root/.fonts/Inter-Italic.ttf') format('truetype-variations');font-weight:100 900;font-style:italic;font-display:block;}
+@font-face{font-family:'SSerif';src:url('file:///root/.fonts/SourceSerif4.ttf') format('truetype-variations');font-weight:200 900;font-style:normal;font-display:block;}
+
+:root{
+  --ink:#111827; --ink2:#374151; --muted:#6B7280; --faint:#9AA3AF;
+  --line:#E3E7EC; --line2:#EFF2F5; --soft:#F7F9FB;
+  --brand:#0B3D5C; --brand2:#0E7C90; --wash:#EAF3F6;
+  --tp:#9E2A2B; --yg:#A06A16; --sf:#2563A8;
+  --warn:#A85B10; --warnbg:#FDF4E7; --warnline:#F0D9B5;
+  --ok:#166534; --okbg:#EEF6EF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{font-family:'InterV','Liberation Sans',sans-serif;color:var(--ink);
+  font-size:13px;line-height:1.5;font-weight:400;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
+  -webkit-font-smoothing:antialiased;background:#fff;}
+@page{size:8.5in 11in;margin:0;}
+
+.page{width:816px;height:1056px;position:relative;overflow:hidden;
+  padding:52px 58px 66px;page-break-after:always;background:#fff;}
+.page:last-child{page-break-after:auto;}
+
+/* ---------- letterhead ---------- */
+.lh{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:12px;border-bottom:2px solid var(--brand);margin-bottom:26px;}
+.lh .mark{display:flex;align-items:baseline;gap:9px;}
+.lh .logo{font-family:'SSerif',serif;font-weight:600;font-size:23px;
+  letter-spacing:-.3px;color:var(--brand);line-height:1;}
+.lh .logo em{font-style:normal;color:var(--brand2);}
+.lh .rule{width:1px;height:15px;background:var(--line);}
+.lh .tag{font-size:9.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);}
+.lh .meta{font-size:9.5px;color:var(--muted);text-align:right;line-height:1.45;}
+.lh .meta b{color:var(--ink2);font-weight:600;}
+
+/* ---------- running footer ---------- */
+.ft{position:absolute;left:58px;right:58px;bottom:30px;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:9px;border-top:1px solid var(--line2);
+  font-size:8.5px;color:var(--faint);letter-spacing:.02em;}
+.ft b{font-weight:600;color:var(--muted);}
+
+/* ---------- type ---------- */
+h1{font-family:'SSerif',serif;font-size:38px;font-weight:600;letter-spacing:-.8px;
+  line-height:1.08;color:var(--brand);margin-bottom:10px;}
+h2{font-family:'SSerif',serif;font-size:20px;font-weight:600;letter-spacing:-.2px;
+  color:var(--brand);margin-bottom:3px;}
+h3{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--brand2);margin-bottom:9px;}
+.sub{font-size:14.5px;color:var(--muted);line-height:1.5;font-weight:400;}
+.lead{font-size:12.5px;color:var(--ink2);line-height:1.62;}
+.eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand2);margin-bottom:7px;}
+.sechead{margin-bottom:16px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+.sechead p{font-size:11.5px;color:var(--muted);margin-top:3px;}
+
+/* ---------- hero cards ---------- */
+.heros{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:20px 0 0;}
+.hero{border:1px solid var(--line);border-radius:11px;overflow:hidden;
+  display:flex;flex-direction:column;background:#fff;}
+.hero .art{height:112px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#FBFCFD 0%,#F1F4F7 100%);
+  border-bottom:1px solid var(--line2);}
+.hero .art svg{width:150px;height:auto;}
+.hero .bd{padding:12px 13px 13px;flex:1;display:flex;flex-direction:column;}
+.hero .brand{font-size:8.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  margin-bottom:3px;}
+.hero .nm{font-size:13.5px;font-weight:650;line-height:1.25;letter-spacing:-.25px;
+  margin-bottom:5px;color:var(--ink);}
+.hero .pos{font-size:10.5px;color:var(--muted);line-height:1.45;flex:1;}
+.hero .pr{margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);}
+.hero .pr .amt{font-size:15px;font-weight:650;letter-spacing:-.3px;color:var(--ink);}
+.hero .pr .cap{font-size:8.5px;color:var(--faint);margin-top:1px;}
+.hero.tp .brand{color:var(--tp);} .hero.yg .brand{color:var(--yg);} .hero.sf .brand{color:var(--sf);}
+.hero.tp .art{background:linear-gradient(160deg,#FBFAFA 0%,#F4EFEF 100%);}
+.hero.yg .art{background:linear-gradient(160deg,#FDFBF7 0%,#F6F1E8 100%);}
+.hero.sf .art{background:linear-gradient(160deg,#F9FBFD 0%,#EDF2F8 100%);}
+
+/* ---------- contents strip ---------- */
+.toc{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;}
+.toc .it{display:flex;gap:9px;align-items:flex-start;}
+.toc .n3{flex:0 0 20px;height:20px;border-radius:5px;background:var(--wash);
+  color:var(--brand2);font-size:10px;font-weight:700;display:flex;
+  align-items:center;justify-content:center;}
+.toc .t3{font-size:9.5px;color:var(--ink2);line-height:1.35;font-weight:650;}
+.toc .t3 span{display:block;font-weight:400;color:var(--faint);font-size:8.5px;margin-top:2px;}
+
+/* ---------- callout ---------- */
+.callout{border:1px solid var(--warnline);background:var(--warnbg);border-radius:10px;
+  padding:14px 16px;display:flex;gap:12px;}
+.callout .ic{flex:0 0 22px;height:22px;border-radius:50%;background:var(--warn);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;font-family:'SSerif',serif;line-height:1;}
+.callout .tx{flex:1;}
+.callout .tt{font-size:11.5px;font-weight:700;color:#7C4408;margin-bottom:3px;
+  letter-spacing:-.1px;}
+.callout .bb{font-size:10.5px;color:#6B4310;line-height:1.55;}
+.callout .bb b{font-weight:650;}
+
+/* ---------- spec table ---------- */
+table.spec{width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed;}
+table.spec col.lbl{width:118px;}
+table.spec th,table.spec td{text-align:left;vertical-align:top;padding:5px 9px;
+  border-bottom:1px solid var(--line2);}
+table.spec thead th{padding:0 9px 9px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;}
+table.spec thead th .cb{font-size:8px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:2px;}
+table.spec thead th .cn{font-size:11.5px;font-weight:650;letter-spacing:-.2px;
+  line-height:1.2;color:var(--ink);}
+table.spec thead th.c1 .cb{color:var(--tp);}
+table.spec thead th.c2 .cb{color:var(--yg);}
+table.spec thead th.c3 .cb{color:var(--sf);}
+table.spec td.lbl{font-weight:650;color:var(--ink2);font-size:9.5px;
+  background:var(--soft);letter-spacing:-.05px;}
+table.spec tbody tr:nth-child(even) td:not(.lbl){background:#FCFDFE;}
+table.spec tr.hi td{background:var(--wash)!important;}
+table.spec tr.hi td.lbl{background:#DCEAEF!important;color:var(--brand);}
+table.spec tr.hi td{font-weight:600;color:var(--brand);}
+table.spec tr.pricerow td{padding-top:9px;padding-bottom:9px;
+  border-top:2px solid var(--line);border-bottom:none;}
+table.spec tr.pricerow td:not(.lbl){font-size:11.5px;font-weight:650;
+  letter-spacing:-.2px;color:var(--ink);}
+table.spec .sm{display:block;font-size:8.5px;color:var(--faint);
+  font-weight:400;margin-top:1px;letter-spacing:0;line-height:1.32;}
+.pill{display:inline-block;padding:1.5px 6px;border-radius:20px;font-size:8px;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.pill.x86{background:#E7F0E9;color:var(--ok);}
+.pill.arm{background:#FBEEE0;color:var(--warn);}
+
+/* ---------- profile ---------- */
+.prof{border:1px solid var(--line);border-radius:11px;padding:11px 15px;
+  margin-bottom:10px;display:flex;gap:16px;}
+.prof .side{flex:0 0 128px;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;padding-top:2px;}
+.prof .side svg{width:124px;height:auto;}
+.prof .side .amt{font-size:13px;font-weight:650;color:var(--ink);margin-top:9px;
+  letter-spacing:-.2px;}
+.prof .side .cap{font-size:8px;color:var(--faint);text-align:center;margin-top:1px;}
+.prof .main{flex:1;min-width:0;}
+.prof .hd{margin-bottom:9px;}
+.prof .hd .brand{font-size:8.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;margin-bottom:2px;}
+.prof .hd .nm{font-size:14.5px;font-weight:650;letter-spacing:-.3px;line-height:1.2;}
+.prof.tp{border-left:3px solid var(--tp);} .prof.tp .brand{color:var(--tp);}
+.prof.yg{border-left:3px solid var(--yg);} .prof.yg .brand{color:var(--yg);}
+.prof.sf{border-left:3px solid var(--sf);} .prof.sf .brand{color:var(--sf);}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:9.5px;
+  margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--line2);}
+.kv dt{color:var(--faint);font-weight:600;white-space:nowrap;}
+.kv dd{color:var(--ink2);}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cols h4{font-size:8.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  margin-bottom:5px;}
+.cols .good h4{color:var(--ok);} .cols .care h4{color:var(--warn);}
+.cols ul{list-style:none;}
+.cols li{font-size:9.5px;color:var(--ink2);line-height:1.38;padding-left:11px;
+  position:relative;margin-bottom:2px;}
+.cols li::before{position:absolute;left:0;top:0;font-weight:700;font-size:9px;}
+.cols .good li::before{content:"+";color:var(--ok);}
+.cols .care li::before{content:"–";color:var(--warn);}
+
+/* ---------- decision guide ---------- */
+.guide{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;}
+.gcard{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff;}
+.gcard .tp2{font-size:8.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--line2);}
+.gcard.a .tp2{color:var(--tp);} .gcard.b .tp2{color:var(--yg);} .gcard.c .tp2{color:var(--sf);}
+.gcard ul{list-style:none;}
+.gcard li{font-size:9.5px;color:var(--ink2);line-height:1.45;margin-bottom:5px;
+  padding-left:11px;position:relative;}
+.gcard li::before{content:"";position:absolute;left:0;top:5.5px;width:4px;height:4px;
+  border-radius:50%;}
+.gcard.a li::before{background:var(--tp);}
+.gcard.b li::before{background:var(--yg);}
+.gcard.c li::before{background:var(--sf);}
+
+.checklist{border:1px solid var(--line);border-radius:10px;background:var(--soft);
+  padding:13px 15px;}
+.checklist ol{list-style:none;counter-reset:q;}
+.checklist li{counter-increment:q;position:relative;padding-left:26px;
+  margin-bottom:6px;font-size:10.5px;color:var(--ink2);line-height:1.48;}
+.checklist li:last-child{margin-bottom:0;}
+.checklist li::before{content:counter(q);position:absolute;left:0;top:0.5px;
+  width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  color:var(--brand2);font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;}
+.checklist li b{font-weight:650;color:var(--ink);}
+
+/* ---------- buy links ---------- */
+.buy{border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  margin-bottom:10px;display:flex;gap:15px;align-items:center;}
+.buy .qr{flex:0 0 100px;}
+.buy .qr svg{width:100px;height:100px;display:block;}
+.buy .info{flex:1;min-width:0;}
+.buy .rt{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:2px;}
+.buy .rn{font-size:12.5px;font-weight:650;letter-spacing:-.2px;margin-bottom:5px;}
+.buy .ru{font-size:8.5px;color:var(--brand2);word-break:break-all;line-height:1.4;
+  font-family:'Liberation Mono',monospace;}
+.buy a{color:inherit;text-decoration:none;}
+.buy .pz{flex:0 0 132px;text-align:right;border-left:1px solid var(--line2);
+  padding-left:15px;align-self:stretch;display:flex;flex-direction:column;
+  justify-content:center;}
+.buy .pz .amt{font-size:14px;font-weight:650;letter-spacing:-.3px;}
+.buy .pz .cap{font-size:8px;color:var(--faint);margin-top:2px;line-height:1.35;}
+.buy.tp .rt{color:var(--tp);} .buy.yg .rt{color:var(--yg);} .buy.sf .rt{color:var(--sf);}
+
+.notes{font-size:9.5px;color:var(--muted);line-height:1.6;}
+.notes p{margin-bottom:4px;}
+.notes b{color:var(--ink2);font-weight:650;}
+.disc{margin-top:11px;padding:10px 13px;background:var(--soft);border-radius:9px;
+  font-size:8.5px;color:var(--faint);line-height:1.55;}
+</style>
+</head>
+<body>
+
+<!-- ============ reusable laptop illustration ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="17"/>
+  </filter>
+  <symbol id="lap" viewBox="0 0 300 190">
+    <ellipse cx="150" cy="180" rx="120" ry="6" fill="#0B1220" opacity=".08"/>
+    <rect x="46" y="5" width="208" height="139" rx="8" fill="var(--chassis)"/>
+    <rect x="46.6" y="5.6" width="206.8" height="137.8" rx="7.4" fill="none"
+          stroke="var(--edge)" stroke-width="1.1" opacity=".85"/>
+    <clipPath id="scrclip"><rect x="54" y="13" width="192" height="112" rx="2.5"/></clipPath>
+    <g clip-path="url(#scrclip)">
+      <rect x="54" y="13" width="192" height="112" fill="var(--scr1)"/>
+      <ellipse cx="118" cy="122" rx="105" ry="58" fill="var(--glow)" opacity=".6" filter="url(#soft)"/>
+      <ellipse cx="228" cy="18" rx="62" ry="34" fill="var(--glow)" opacity=".3" filter="url(#soft)"/>
+      <path d="M54 125 L130 13 L170 13 L94 125 Z" fill="#fff" opacity=".05"/>
+    </g>
+    <circle cx="150" cy="9.2" r="1.5" fill="var(--edge)"/>
+    <rect x="138" y="131.5" width="24" height="3.4" rx="1.7" fill="var(--accent)"/>
+    <path d="M34 144 H266 L284 170 q2.6 4 -2.6 4 H18.6 q-5.2 0 -2.6 -4 Z" fill="var(--base)"/>
+    <path d="M34 144 H266 L268.8 148 H31.2 Z" fill="var(--edge)" opacity=".5"/>
+    <rect x="134" y="168.5" width="32" height="3" rx="1.5" fill="var(--notch)" opacity=".45"/>
+  </symbol>
+</defs>
+</svg>
+<style>
+.lap{display:block;}
+.lap.tp{--chassis:#22252B;--base:#191C21;--edge:#3B4048;--scr1:#0F161E;--glow:#1E5170;--accent:#C8102E;--notch:#3B4048;}
+.lap.yg{--chassis:#CBC6BC;--base:#B7B2A7;--edge:#E4E0D8;--scr1:#0C0A14;--glow:#63409A;--accent:#8C857A;--notch:#9C968A;}
+.lap.sf{--chassis:#A6B4C0;--base:#94A3B1;--edge:#C8D2DA;--scr1:#0D1620;--glow:#1F6396;--accent:#7E8D9A;--notch:#7E8D9A;}
+</style>
+
+<!-- ==================== PAGE 1 — OVERVIEW ==================== -->
+<div class="page">
+  <div class="lh">
+    <div class="mark">
+      <span class="logo">Vision<em>9</em></span>
+      <span class="rule"></span>
+      <span class="tag">Technology Advisory</span>
+    </div>
+    <div class="meta">
+      <b>Laptop Comparison</b><br>
+      Prepared 19 August 2026 &middot; Page 1 of 5
+    </div>
+  </div>
+
+  <div class="eyebrow">Purchase Recommendation Brief</div>
+  <h1>Choosing a laptop<br>for the clinic</h1>
+  <p class="sub" style="max-width:560px;margin-bottom:20px;">
+    Three premium 14-inch Windows laptops, compared side by side —
+    with Canadian pricing and links to buy.
+  </p>
+
+  <p class="lead" style="max-width:640px;margin-bottom:6px;">
+    All three machines below are excellent, and all three are <b>Copilot+ PCs</b> — the current
+    generation of Windows laptops with a dedicated AI processor built in. They are genuinely
+    close on everyday performance. Where they differ is in three things that matter more than
+    raw speed: <b>what they cost</b>, <b>what they can connect to</b>, and <b>how long they are
+    built to last</b>.
+  </p>
+  <p class="lead" style="max-width:640px;">
+    This brief lays out the specifications, explains the one technical difference that could
+    genuinely cause a problem in a clinical setting, and finishes with the questions worth
+    answering before placing an order.
+  </p>
+
+  <div class="heros">
+    <div class="hero tp">
+      <div class="art"><svg class="lap tp" viewBox="0 0 300 190"><use href="#lap"/></svg></div>
+      <div class="bd">
+        <div class="brand">Lenovo</div>
+        <div class="nm">ThinkPad X1 Carbon<br>Gen 14 Aura Edition</div>
+        <div class="pos">The business workhorse. Most ports, strongest security,
+          and the only one built to a military durability standard.</div>
+        <div class="pr">
+          <div class="amt">$4,069 – $4,529</div>
+          <div class="cap">CAD &middot; Core Ultra 7 / 32 GB / 1 TB</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero yg">
+      <div class="art"><svg class="lap yg" viewBox="0 0 300 190"><use href="#lap"/></svg></div>
+      <div class="bd">
+        <div class="brand">Lenovo</div>
+        <div class="nm">Yoga Slim 7i Ultra<br>Aura Edition</div>
+        <div class="pos">The best screen. A 2.8K OLED panel with full colour accuracy,
+          at well under the ThinkPad's price.</div>
+        <div class="pr">
+          <div class="amt">$2,800 – $3,200</div>
+          <div class="cap">CAD &middot; Core Ultra 7 / 32 GB / 1 TB</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero sf">
+      <div class="art"><svg class="lap sf" viewBox="0 0 300 190"><use href="#lap"/></svg></div>
+      <div class="bd">
+        <div class="brand">Microsoft</div>
+        <div class="nm">Surface Laptop 13.8&Prime;<br>8th Edition</div>
+        <div class="pos">The battery champion. Longest runtime and the fastest AI chip —
+          but a different kind of processor.</div>
+        <div class="pr">
+          <div class="amt">from $2,299.99</div>
+          <div class="cap">CAD &middot; base configuration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:22px;">
+    <div class="ic">!</div>
+    <div class="tx">
+      <div class="tt">Read this before you compare anything else</div>
+      <div class="bb">
+        The Surface Laptop uses a <b>Snapdragon (ARM)</b> processor. Both Lenovos use
+        <b>Intel</b>. Everyday software — email, Office, browsers, video calls — runs well on
+        all three. But the drivers that let a laptop talk to <b>clinical instruments</b>
+        (OCT, visual field analyser, fundus camera, topographer) are written for Intel and
+        generally will not install on ARM. If this laptop will ever be plugged into clinical
+        equipment, the two Lenovos are the safe choices. Full explanation on page 4.
+      </div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="it"><div class="n3">2</div><div class="t3">Side-by-side specifications
+      <span>Every specification compared</span></div></div>
+    <div class="it"><div class="n3">3</div><div class="t3">The three machines in detail
+      <span>Strengths and trade-offs</span></div></div>
+    <div class="it"><div class="n3">4</div><div class="t3">Making the decision
+      <span>Compatibility, and which one fits</span></div></div>
+    <div class="it"><div class="n3">5</div><div class="t3">Where to buy
+      <span>Canadian links and pricing</span></div></div>
+  </div>
+
+  <div class="ft">
+    <span><b>Vision9</b> &middot; Technology Advisory</span>
+    <span>All prices in Canadian dollars, before tax &middot; 19 August 2026</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 — SPEC TABLE ==================== -->
+<div class="page">
+  <div class="lh">
+    <div class="mark">
+      <span class="logo">Vision<em>9</em></span>
+      <span class="rule"></span>
+      <span class="tag">Technology Advisory</span>
+    </div>
+    <div class="meta"><b>Laptop Comparison</b><br>Prepared 19 August 2026 &middot; Page 2 of 5</div>
+  </div>
+
+  <div class="sechead">
+    <h2>Side-by-side specifications</h2>
+    <p>Configured comparably at 32&nbsp;GB memory and 1&nbsp;TB storage. The highlighted row is
+       the one that matters most for clinic use.</p>
+  </div>
+
+  <table class="spec">
+    <colgroup><col class="lbl"><col><col><col></colgroup>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="c1"><div class="cb">Lenovo</div><div class="cn">ThinkPad X1 Carbon<br>Gen 14 Aura</div></th>
+        <th class="c2"><div class="cb">Lenovo</div><div class="cn">Yoga Slim 7i Ultra<br>Aura Edition</div></th>
+        <th class="c3"><div class="cb">Microsoft</div><div class="cn">Surface Laptop 13.8&Prime;<br>8th Edition</div></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="lbl">Processor</td>
+        <td>Intel Core Ultra 7 (Series&nbsp;3, vPro)<span class="sm">Options from Core Ultra 5 to Core Ultra X7</span></td>
+        <td>Intel Core Ultra 7 355<span class="sm">Up to Core Ultra X9 388H with Arc B390 graphics</span></td>
+        <td>Snapdragon X2 Plus (10-core) or X2 Elite (12-core)<span class="sm">Qualcomm Adreno graphics</span></td>
+      </tr>
+      <tr class="hi">
+        <td class="lbl">Processor family</td>
+        <td><span class="pill x86">Intel x86</span><span class="sm">Runs every Windows program and equipment driver available today</span></td>
+        <td><span class="pill x86">Intel x86</span><span class="sm">Runs every Windows program and equipment driver available today</span></td>
+        <td><span class="pill arm">Qualcomm ARM</span><span class="sm">Programs run through translation; Intel-only hardware drivers will not install</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">AI features</td>
+        <td>Copilot+ PC &middot; Intel AI Boost NPU, up to 49 TOPS<span class="sm">Lenovo AI Now assistant, Aura smart modes, Windows Studio Effects</span></td>
+        <td>Copilot+ PC &middot; Intel AI Boost NPU<span class="sm">Lenovo AI Now assistant, Aura smart modes, Windows Studio Effects</span></td>
+        <td>Copilot+ PC &middot; Qualcomm Hexagon NPU, 80 TOPS<span class="sm">Recall, Click to Do, Cocreator, live caption translation</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Memory</td>
+        <td>32 GB LPDDR5X <span class="sm">Soldered; up to 64 GB at time of order</span></td>
+        <td>32 GB LPDDR5X-9600 <span class="sm">Soldered; up to 64 GB at time of order</span></td>
+        <td>Up to 32 GB LPDDR5X <span class="sm">Soldered; not upgradeable later</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Storage</td>
+        <td>1 TB PCIe Gen4 SSD <span class="sm">Up to 2 TB</span></td>
+        <td>1 TB PCIe Gen4 SSD <span class="sm">Up to 2 TB</span></td>
+        <td>Up to 1 TB SSD <span class="sm">User-replaceable</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Display</td>
+        <td>14&Prime; 1920&times;1200 IPS touch, 500 nits<span class="sm">2.8K (2880&times;1800) OLED 120 Hz optional</span></td>
+        <td>14&Prime; 2.8K (2880&times;1800) OLED, 120 Hz, touch<span class="sm">Best screen here — ~1,100 nits peak, 100% DCI-P3 and Adobe RGB</span></td>
+        <td>13.8&Prime; 2304&times;1536 PixelSense HDR touch, 120 Hz<span class="sm">Slightly smaller, taller 3:2 shape</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Battery</td>
+        <td>About 58 Wh <span class="sm">Rapid charge to 80% in roughly an hour</span></td>
+        <td>75 Wh — largest cell of the three</td>
+        <td>Up to 20 hrs video, 16 hrs web <span class="sm">Longest real-world runtime</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Weight</td>
+        <td>From 0.98 kg (2.15 lb) <span class="sm">Tied with the Yoga as the lightest here</span></td>
+        <td>About 0.98 kg (2.15 lb) <span class="sm">13.99 mm thin</span></td>
+        <td>1.34 kg (2.96 lb)</td>
+      </tr>
+      <tr>
+        <td class="lbl">Ports</td>
+        <td>3 &times; Thunderbolt 4, USB-A, HDMI 2.1, headphone<span class="sm">Most things plug in without an adapter &middot; Wi-Fi 7, Bluetooth 5.4</span></td>
+        <td>3 &times; Thunderbolt 4 only<span class="sm">Adapter needed for USB-A or HDMI &middot; Wi-Fi 7, Bluetooth 5.4</span></td>
+        <td>2 &times; USB-C/USB4, USB-A 3.2, headphone, Surface Connect<span class="sm">Wi-Fi 7, Bluetooth 5.4</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Security</td>
+        <td>ThinkShield, discrete TPM 2.0, fingerprint reader, face sign-in, presence detection, camera shutter</td>
+        <td>TPM 2.0, face sign-in, camera privacy shutter</td>
+        <td>TPM 2.0 with Microsoft Pluton, face sign-in</td>
+      </tr>
+      <tr>
+        <td class="lbl">Durability</td>
+        <td>MIL-STD-810H tested; repair-friendly modular design</td>
+        <td>Consumer build, aluminium chassis</td>
+        <td>Consumer build, aluminium chassis</td>
+      </tr>
+      <tr>
+        <td class="lbl">Windows edition</td>
+        <td>Windows 11 Pro <span class="sm">Business management built in</span></td>
+        <td>Windows 11 Home <span class="sm">Pro on some configurations</span></td>
+        <td>Windows 11 Home <span class="sm">Pro on Business models</span></td>
+      </tr>
+      <tr class="pricerow">
+        <td class="lbl">Price (CAD)</td>
+        <td>$4,069 – $4,529 <span class="sm">32 GB / 1 TB &mdash; estimate</span></td>
+        <td>$2,800 – $3,200 <span class="sm">32 GB / 1 TB &mdash; estimate</span></td>
+        <td>from $2,299.99 <span class="sm">Base config, verified. See note below.</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="disc" style="margin-top:16px;">
+    <b style="color:#6B7280;">About the prices.</b>
+    The Surface Laptop starting price of $2,299.99 was taken directly from Microsoft's Canadian
+    store. Matching it to 32&nbsp;GB memory and 1&nbsp;TB storage pushes it higher — budget
+    roughly $3,000&ndash;$3,300&nbsp;CAD and confirm the exact figure when ordering. The two
+    Lenovo figures are estimates of street price; Lenovo Canada discounts heavily and often,
+    so the price on the day may be materially lower than the list price shown on their site.
+    All figures exclude tax and shipping.
+  </div>
+
+  <div class="ft">
+    <span><b>Vision9</b> &middot; Technology Advisory</span>
+    <span>All prices in Canadian dollars, before tax &middot; 19 August 2026</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3 — PROFILES ==================== -->
+<div class="page">
+  <div class="lh">
+    <div class="mark">
+      <span class="logo">Vision<em>9</em></span>
+      <span class="rule"></span>
+      <span class="tag">Technology Advisory</span>
+    </div>
+    <div class="meta"><b>Laptop Comparison</b><br>Prepared 19 August 2026 &middot; Page 3 of 5</div>
+  </div>
+
+  <div class="sechead">
+    <h2>The three machines in detail</h2>
+    <p>What each one does well, and what to weigh against it.</p>
+  </div>
+
+  <div class="prof tp">
+    <div class="side">
+      <svg class="lap tp" viewBox="0 0 300 190"><use href="#lap"/></svg>
+      <div class="amt">$4,069 – $4,529</div>
+      <div class="cap">CAD, estimated</div>
+    </div>
+    <div class="main">
+      <div class="hd">
+        <div class="brand">Lenovo</div>
+        <div class="nm">ThinkPad X1 Carbon Gen 14 Aura Edition</div>
+      </div>
+      <dl class="kv">
+        <dt>Processor</dt><dd>Intel Core Ultra 7, Series 3 with vPro</dd>
+        <dt>Memory &amp; storage</dt><dd>32 GB &middot; 1 TB SSD</dd>
+        <dt>Display</dt><dd>14&Prime; touch — 1920&times;1200 IPS at 500 nits, or 2.8K OLED 120 Hz</dd>
+        <dt>Battery &amp; weight</dt><dd>About 58 Wh &middot; from 0.98 kg (2.15 lb)</dd>
+        <dt>AI</dt><dd>Copilot+ PC &middot; Intel NPU up to 49 TOPS &middot; Lenovo AI Now</dd>
+      </dl>
+      <div class="cols">
+        <div class="good">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Runs every Windows program and equipment driver — no compatibility questions</li>
+            <li>The only one here with HDMI and USB-A built in, so projectors and older devices plug straight in</li>
+            <li>Windows 11 Pro, ThinkShield security and MIL-STD-810H durability testing</li>
+          </ul>
+        </div>
+        <div class="care">
+          <h4>Worth weighing</h4>
+          <ul>
+            <li>Comfortably the most expensive — roughly $1,200–$1,700 above the Yoga</li>
+            <li>The standard screen is lower resolution than the Yoga's; OLED is a paid upgrade</li>
+            <li>Smallest battery of the three</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prof yg">
+    <div class="side">
+      <svg class="lap yg" viewBox="0 0 300 190"><use href="#lap"/></svg>
+      <div class="amt">$2,800 – $3,200</div>
+      <div class="cap">CAD, estimated</div>
+    </div>
+    <div class="main">
+      <div class="hd">
+        <div class="brand">Lenovo</div>
+        <div class="nm">Yoga Slim 7i Ultra Aura Edition</div>
+      </div>
+      <dl class="kv">
+        <dt>Processor</dt><dd>Intel Core Ultra 7 355, Series 3</dd>
+        <dt>Memory &amp; storage</dt><dd>32 GB LPDDR5X-9600 &middot; 1 TB SSD</dd>
+        <dt>Display</dt><dd>14&Prime; 2.8K (2880&times;1800) OLED, 120 Hz, touch</dd>
+        <dt>Battery &amp; weight</dt><dd>75 Wh &middot; about 0.98 kg (2.15 lb), 13.99 mm thin</dd>
+        <dt>AI</dt><dd>Copilot+ PC &middot; Intel AI Boost NPU &middot; Lenovo AI Now</dd>
+      </dl>
+      <div class="cols">
+        <div class="good">
+          <h4>Strengths</h4>
+          <ul>
+            <li>The best display here by a clear margin — around 1,100 nits and full Adobe RGB colour</li>
+            <li>The same Intel compatibility as the ThinkPad for roughly $1,200–$1,700 less</li>
+            <li>Largest battery of the three, in the lightest body</li>
+          </ul>
+        </div>
+        <div class="care">
+          <h4>Worth weighing</h4>
+          <ul>
+            <li>Three USB-C ports and nothing else — an adapter is needed for USB-A or HDMI</li>
+            <li>Consumer build: no MIL-STD durability testing and a lighter security feature set</li>
+            <li>Usually ships with Windows 11 Home rather than Pro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prof sf">
+    <div class="side">
+      <svg class="lap sf" viewBox="0 0 300 190"><use href="#lap"/></svg>
+      <div class="amt">from $2,299.99</div>
+      <div class="cap">CAD, base config</div>
+    </div>
+    <div class="main">
+      <div class="hd">
+        <div class="brand">Microsoft</div>
+        <div class="nm">Surface Laptop 13.8&Prime;, 8th Edition</div>
+      </div>
+      <dl class="kv">
+        <dt>Processor</dt><dd>Snapdragon X2 Plus (10-core) or X2 Elite (12-core) — ARM</dd>
+        <dt>Memory &amp; storage</dt><dd>Up to 32 GB &middot; up to 1 TB SSD, user-replaceable</dd>
+        <dt>Display</dt><dd>13.8&Prime; 2304&times;1536 PixelSense HDR touch, 120 Hz</dd>
+        <dt>Battery &amp; weight</dt><dd>Up to 20 hrs video &middot; 1.34 kg (2.96 lb)</dd>
+        <dt>AI</dt><dd>Copilot+ PC &middot; Qualcomm Hexagon NPU, 80 TOPS</dd>
+      </dl>
+      <div class="cols">
+        <div class="good">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Longest battery life of the three — up to 20 hours of video playback</li>
+            <li>Fastest AI processor here at 80 TOPS, and the lowest entry price</li>
+            <li>The SSD can be swapped or upgraded later, unlike the two Lenovos</li>
+          </ul>
+        </div>
+        <div class="care">
+          <h4>Worth weighing</h4>
+          <ul>
+            <li>ARM processor — Intel-only equipment drivers will not install. See page 4.</li>
+            <li>Heaviest of the three, with the smallest screen</li>
+            <li>Some older or specialised Windows software runs slower, or not at all</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <span><b>Vision9</b> &middot; Technology Advisory</span>
+    <span>All prices in Canadian dollars, before tax &middot; 19 August 2026</span>
+  </div>
+</div>
+
+<style>
+.explain{border:1px solid var(--line);border-left:3px solid var(--brand2);border-radius:10px;
+  padding:13px 16px;margin-bottom:13px;background:linear-gradient(180deg,#F8FBFD 0%,#fff 70%);}
+.explain .kick{font-size:12px;font-weight:650;color:var(--brand);margin-bottom:6px;
+  letter-spacing:-.15px;}
+.explain p{font-size:10.5px;color:var(--ink2);line-height:1.55;margin-bottom:5px;}
+.explain p:last-child{margin-bottom:0;}
+.explain b{font-weight:650;color:var(--ink);}
+.explain .verdict{margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);
+  font-size:10.5px;color:var(--brand);line-height:1.55;}
+</style>
+
+<!-- ==================== PAGE 4 — DECISION GUIDE ==================== -->
+<div class="page">
+  <div class="lh">
+    <div class="mark">
+      <span class="logo">Vision<em>9</em></span>
+      <span class="rule"></span>
+      <span class="tag">Technology Advisory</span>
+    </div>
+    <div class="meta"><b>Laptop Comparison</b><br>Prepared 19 August 2026 &middot; Page 4 of 5</div>
+  </div>
+
+  <div class="sechead">
+    <h2>Making the decision</h2>
+    <p>One technical point to settle first, then a straightforward way to narrow the choice.</p>
+  </div>
+
+  <div class="explain">
+    <div class="kick">Intel or ARM — the one difference that can genuinely cause trouble</div>
+    <p>
+      Every laptop here runs Windows 11, but not on the same kind of processor. The two Lenovo
+      machines use <b>Intel</b> chips — the architecture Windows software has been written for
+      over three decades. Anything running on the clinic's current computers will run on them.
+    </p>
+    <p>
+      The Surface Laptop uses a <b>Qualcomm Snapdragon</b> chip, built on ARM. Windows handles
+      this well for ordinary software: Microsoft 365, web browsers, Teams, Zoom and most
+      cloud-based practice software either run natively or pass through a built-in translation
+      layer, and they run quickly. Everyday work is not the problem.
+    </p>
+    <p>
+      The gap is <b>hardware drivers</b> — the small piece of software that lets Windows talk to
+      a physical device. Drivers cannot be translated; they have to be written for ARM
+      specifically. Makers of ophthalmic instruments — OCT scanners, visual field analysers,
+      fundus cameras, corneal topographers — have largely not done that work, and many
+      specialised label printers, signature pads and card readers are in the same position.
+    </p>
+    <div class="verdict">
+      <b>In practice:</b> if this laptop will sit on a desk and connect to instruments, choose one
+      of the two Intel machines. If it is a portable second machine for email, notes, documents
+      and cloud software — with instruments staying on a dedicated clinic PC — the Surface is a
+      strong and cost-effective option.
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:10px;">Which one fits</h3>
+  <div class="guide">
+    <div class="gcard a">
+      <div class="tp2">Choose the ThinkPad if</div>
+      <ul>
+        <li>It will connect to clinical instruments or older peripherals</li>
+        <li>You want the longest service life and business-grade support</li>
+        <li>HDMI and USB-A without adapters would be useful</li>
+        <li>Windows 11 Pro and stronger security matter</li>
+        <li>Budget is not the deciding factor</li>
+      </ul>
+    </div>
+    <div class="gcard b">
+      <div class="tp2">Choose the Yoga if</div>
+      <ul>
+        <li>Viewing scans, photos and images well is a priority</li>
+        <li>You want full Intel compatibility at a lower price</li>
+        <li>Long battery life in a very light machine appeals</li>
+        <li>Carrying a small USB-C adapter is no trouble</li>
+        <li>The clinic environment is gentle on equipment</li>
+      </ul>
+    </div>
+    <div class="gcard c">
+      <div class="tp2">Choose the Surface if</div>
+      <ul>
+        <li>It will never be plugged into clinical instruments</li>
+        <li>Battery life is the single most important factor</li>
+        <li>Work is email, documents, browsing and video calls</li>
+        <li>You want the lowest price and upgradeable storage</li>
+        <li>A smaller, taller screen suits how you work</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:10px;">Five questions worth answering before ordering</h3>
+  <div class="checklist">
+    <ol>
+      <li><b>Does the practice-management software publish a supported hardware list — and does it
+        mention ARM or Snapdragon?</b> If the documentation is silent, ask the vendor directly.
+        A one-line answer from them settles the whole question.</li>
+      <li><b>Do the instruments connect to a PC by cable, or send results over the network?</b>
+        If everything reaches the computer over the network, the driver concern disappears and
+        all three machines are back on the table.</li>
+      <li><b>Is a USB-A port or HDMI needed without an adapter?</b> This is the single question
+        that rules the Yoga Slim in or out — it has USB-C only.</li>
+      <li><b>Is Windows 11 Pro required</b> — for BitLocker disk encryption, domain join or remote
+        management? The ThinkPad includes it; the other two typically need a paid upgrade.</li>
+      <li><b>What warranty term is wanted, and is on-site or next-business-day service worth the
+        premium?</b> Three years is typical for a clinic machine, and it is far cheaper bought
+        at the time of purchase than added later.</li>
+    </ol>
+  </div>
+
+  <div class="ft">
+    <span><b>Vision9</b> &middot; Technology Advisory</span>
+    <span>All prices in Canadian dollars, before tax &middot; 19 August 2026</span>
+  </div>
+</div>
+
+<style>
+.pstrip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;}
+.pstrip>div{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--soft);}
+.pstrip .n{font-size:8.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  margin-bottom:3px;}
+.pstrip .v{font-size:14px;font-weight:650;letter-spacing:-.3px;color:var(--ink);}
+.pstrip .c{font-size:8px;color:var(--faint);margin-top:1px;}
+.pstrip .a .n{color:var(--tp);} .pstrip .b .n{color:var(--yg);} .pstrip .c2 .n{color:var(--sf);}
+.signoff{margin-top:12px;padding-top:11px;border-top:2px solid var(--brand);
+  display:flex;justify-content:space-between;align-items:flex-end;}
+.signoff .l .t{font-family:'SSerif',serif;font-size:16px;font-weight:600;color:var(--brand);
+  letter-spacing:-.2px;margin-bottom:2px;}
+.signoff .l .s{font-size:9.5px;color:var(--muted);}
+.signoff .r{text-align:right;font-size:9px;color:var(--faint);line-height:1.5;}
+</style>
+
+<!-- ==================== PAGE 5 — WHERE TO BUY ==================== -->
+<div class="page">
+  <div class="lh">
+    <div class="mark">
+      <span class="logo">Vision<em>9</em></span>
+      <span class="rule"></span>
+      <span class="tag">Technology Advisory</span>
+    </div>
+    <div class="meta"><b>Laptop Comparison</b><br>Prepared 19 August 2026 &middot; Page 5 of 5</div>
+  </div>
+
+  <div class="sechead">
+    <h2>Where to buy</h2>
+    <p>Canadian product pages. Scan the code with a phone camera, or type the address shown.</p>
+  </div>
+
+  <div class="pstrip">
+    <div class="a"><div class="n">ThinkPad X1 Carbon</div><div class="v">$4,069 – $4,529</div>
+      <div class="c">CAD &middot; 32 GB / 1 TB, estimated</div></div>
+    <div class="b"><div class="n">Yoga Slim 7i Ultra</div><div class="v">$2,800 – $3,200</div>
+      <div class="c">CAD &middot; 32 GB / 1 TB, estimated</div></div>
+    <div class="c2"><div class="n">Surface Laptop 13.8&Prime;</div><div class="v">from $2,299.99</div>
+      <div class="c">CAD &middot; base config, verified</div></div>
+  </div>
+
+  <div class="buy tp">
+    <div class="qr">{{QR_X1}}</div>
+    <div class="info">
+      <div class="rt">Lenovo Canada</div>
+      <div class="rn">ThinkPad X1 Carbon Gen 14 Aura Edition</div>
+      <a href="https://www.lenovo.com/ca/en/p/laptops/thinkpad/thinkpadx1/lenovo-thinkpad-x1-carbon-gen-14-aura-edition-14-inch-intel/len101t0159"><div class="ru">lenovo.com/ca/en/p/laptops/thinkpad/thinkpadx1/lenovo-thinkpad-x1-carbon-gen-14-aura-edition-14-inch-intel/len101t0159</div></a>
+    </div>
+    <div class="pz"><div class="amt">$4,069 – $4,529</div><div class="cap">CAD, estimated<br>Core Ultra 7 / 32 GB / 1 TB</div></div>
+  </div>
+
+  <div class="buy yg">
+    <div class="qr">{{QR_YG}}</div>
+    <div class="info">
+      <div class="rt">Lenovo Canada</div>
+      <div class="rn">Yoga Slim 7i Ultra Aura Edition, 14&Prime; Intel</div>
+      <a href="https://www.lenovo.com/ca/en/p/laptops/yoga/yoga-slim-series/lenovo-yoga-slim-7i-ultra-gen-11-aura-edition-14-inch-intel/len101y0064"><div class="ru">lenovo.com/ca/en/p/laptops/yoga/yoga-slim-series/lenovo-yoga-slim-7i-ultra-gen-11-aura-edition-14-inch-intel/len101y0064</div></a>
+    </div>
+    <div class="pz"><div class="amt">$2,800 – $3,200</div><div class="cap">CAD, estimated<br>Core Ultra 7 / 32 GB / 1 TB</div></div>
+  </div>
+
+  <div class="buy sf">
+    <div class="qr">{{QR_SF}}</div>
+    <div class="info">
+      <div class="rt">Microsoft Canada</div>
+      <div class="rn">Surface Laptop, 13.8&Prime; — 8th Edition</div>
+      <a href="https://www.microsoft.com/en-ca/store/configure/surface-laptop-13-8-inch-8th-edition/8mzbmmcjzpmf"><div class="ru">microsoft.com/en-ca/store/configure/surface-laptop-13-8-inch-8th-edition/8mzbmmcjzpmf</div></a>
+    </div>
+    <div class="pz"><div class="amt">from $2,299.99</div><div class="cap">CAD, verified<br>Configure memory &amp; storage on page</div></div>
+  </div>
+
+  <h3 style="margin:16px 0 8px;">Before placing the order</h3>
+  <div class="notes">
+    <p><b>Lenovo pricing moves.</b> Lenovo Canada runs near-continuous promotions, and the same
+      configuration can swing several hundred dollars week to week. Check the price on the day,
+      and look for business or professional pricing — it is frequently lower than the consumer listing.</p>
+    <p><b>Microsoft pricing is steadier.</b> Memory, storage and colour are all chosen on the
+      linked page, and the total updates as options are selected.</p>
+    <p><b>Resellers are worth a look.</b> All three are also sold through Best Buy Canada, CDW
+      Canada and Staples, which occasionally beat the manufacturer's price and can bundle a
+      longer warranty.</p>
+    <p><b>Buy the warranty up front.</b> Three years is typical for a clinic machine, and
+      extending cover after purchase costs considerably more than adding it at checkout.</p>
+  </div>
+
+  <div class="disc">
+    Specifications were verified against manufacturer and independent sources on 19 August 2026
+    and are subject to change without notice. Prices shown for the two Lenovo machines are
+    estimates of Canadian street pricing; the Surface Laptop starting price was taken from
+    Microsoft's Canadian store on the same date. All prices are in Canadian dollars and exclude
+    tax, shipping and any applicable environmental handling fees. This document is provided to
+    support a purchasing decision and does not constitute a quotation or an offer to sell.
+    Product illustrations are representative and not to scale.
+  </div>
+
+  <div class="signoff">
+    <div class="l">
+      <div class="t">Questions before you decide?</div>
+      <div class="s">Happy to talk any of this through, or to check a specific piece of
+        equipment for compatibility.</div>
+    </div>
+    <div class="r">
+      <b style="color:var(--brand);font-size:10px;">Vision9</b><br>
+      rhausner@vision9.biz
+    </div>
+  </div>
+
+  <div class="ft">
+    <span><b>Vision9</b> &middot; Technology Advisory</span>
+    <span>All prices in Canadian dollars, before tax &middot; 19 August 2026</span>
+  </div>
+</div>
+
+</body>
+</html>
